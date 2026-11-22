@@ -11,7 +11,7 @@ const PORT = 6461
 const server = spawn(process.execPath, ['server.mjs'], { cwd: ROOT, env: { ...process.env, PORT: String(PORT) } })
 await new Promise(r => setTimeout(r, 400))
 const URL0 = `http://localhost:${PORT}/`
-const AFF = 'https://ac.cross-system.com/H558ec8Ha0ffaf0N/cl/?bId=ea9Uac13&param4=A3503_00'
+const AFF = 'https://ac.cross-system.com/H558ec8Ha0ffaf0N/cl/?bId=6f9c59a0'
 let pass = 0, fail = 0
 const results = []
 async function t(name, fn) {
