@@ -20,13 +20,13 @@
 [hidden]{display:none!important}
 :root{--paper:#efe5cf;--paper2:#e4d8bd;--ink:#232c57;--ink2:#46507a;--mid:#9097b3;--red:#d3202e;--redD:#8f1420;--brush:"Yuji Syuku","Hiragino Mincho ProN",serif;--sans:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#232c57}
-body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:var(--sans);color:var(--ink);overflow:hidden;height:100svh;background:#232c57}
+html{height:100%;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#232c57}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:var(--sans);color:var(--ink);overflow:hidden;height:100%;background:#232c57}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 a{-webkit-tap-highlight-color:transparent}
 button,canvas{touch-action:manipulation}
 #cv{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
-.view{position:fixed;inset:0;height:100svh;overflow:hidden;z-index:2}
+.view{position:fixed;inset:0;overflow:hidden;z-index:2}
 #boot-err{position:fixed;inset:auto 8px 8px 8px;z-index:99;background:#fff;color:#b00;font:12px/1.4 monospace;white-space:pre-wrap;padding:10px;border-radius:8px}
 
 /* ロード画面: 糸巻きから糸がのびる */
@@ -239,7 +239,7 @@ html.tm-adlift #rPicWrap{min-height:70px}html.tm-adlift #bAgain{min-height:40px}
 <script src="config.js?v=2"></script>
 <script src="sfx.js?v=2"></script>
 <script src="data.js?v=2"></script>
-<script src="game.js?v=4"></script>
+<script src="game.js?v=5"></script>
 <script src="support.js?v=5" data-ja="糸こんにゃく" data-en="some konjac noodles"></script>
 </body>
 </html>
