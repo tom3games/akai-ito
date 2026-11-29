@@ -244,11 +244,9 @@ await t('Xでポスト（intent・結果の名前とハッシュタグ・URL）'
   const d = decodeURIComponent(u)
   expect(/^https:\/\/x\.com\/intent\/post\?text=/.test(u) && /#運命の赤い糸をたどれ/.test(d) && /tom3games\.github\.io\/akai-ito/.test(d), d); return d.slice(0, 80)
 })
-await t('画像を保存（1080x1350 の png がダウンロードされる）', async () => {
-  const [dl] = await Promise.all([rp.waitForEvent('download', { timeout: 5000 }), rp.click('#bSave')])
-  const path = await dl.path(); const buf = readFileSync(path)
-  const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20)
-  expect(dl.suggestedFilename() === 'akai-ito.png' && w === 1080 && h === 1350, { w, h }); return { w, h }
+await t('結果に画像を保存ボタンが無く、タイトルへは家ボタン', async () => {
+  const r = await rp.evaluate(() => ({ save: !!document.querySelector('#bSave'), home: !!document.querySelector('#bTitle'), label: document.querySelector('#bTitle') && document.querySelector('#bTitle').getAttribute('aria-label') }))
+  expect(!r.save && r.home && r.label, r); return r
 })
 await t('図鑑に結果が入る・もう一回で新しい道（くじ）', async () => {
   const before = await rp.evaluate(() => JSON.stringify(akai.W().main.pts.slice(150, 400).map(p => Math.round(p.x))))

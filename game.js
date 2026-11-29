@@ -966,7 +966,7 @@ function applyLang() {
   $('#lMore').textContent = T.more; $('#lPriv').textContent = T.privacy
   $('#howTitle').textContent = T.howTitle; document.querySelectorAll('.rules li').forEach((li, i) => { li.querySelector('b').textContent = T.rules[i][0]; li.querySelector('span').textContent = T.rules[i][1] })
   $('#howFoot').textContent = T.howFoot; $('#howCredit').textContent = T.credit; $('#bHowClose').textContent = T.back; $('#bBookClose').textContent = T.back; $('#bookTitle').textContent = T.bookTitle
-  $('#bAgain').textContent = T.again; $('#bBookR').textContent = T.book; $('#bPost').textContent = T.post; $('#bTitle').setAttribute('aria-label', T.toTitle || T.title || 'Title')
+  $('#bAgain').textContent = T.again; $('#bBookR').textContent = T.book; $('#bPost').setAttribute('aria-label', T.post); $('#bTitle').setAttribute('aria-label', T.toTitle || T.title || 'Title')
   $('#pTitle').textContent = T.paused; $('#bResume').textContent = T.resume; $('#bQuit').textContent = T.quit
   $('#loadTxt').textContent = T.load
   document.title = tt

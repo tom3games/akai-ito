@@ -106,12 +106,14 @@ button,canvas{touch-action:manipulation}
 #rLead{display:flex;align-items:center;flex-wrap:wrap;flex:1;min-width:0}
 #bTitle{flex:none;width:40px;height:40px;margin:-4px -4px -4px 0;display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(35,44,87,.6);border-radius:4px;color:var(--ink)}
 #bTitle svg{width:22px;height:22px;fill:currentColor}
-.acts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;width:100%;margin-top:8px;flex:none}
-#bAgain{grid-column:1/-1;min-height:48px;background:var(--ink);color:var(--paper);border-radius:4px;font-size:17px;font-weight:700}
+.acts{display:grid;grid-template-columns:1fr 48px;gap:6px;width:100%;margin-top:8px;flex:none}
+#bAgain{min-height:48px;background:var(--ink);color:var(--paper);border-radius:4px;font-size:17px;font-weight:700}
+.acts #bPost{width:48px;height:48px;min-height:48px;padding:0;display:flex;align-items:center;justify-content:center}.acts #bPost svg{width:22px;height:22px;fill:currentColor}
+.acts #bBookR{grid-column:1/-1}
 .acts .mbtn{min-height:38px;border:1.5px solid rgba(35,44,87,.6);border-radius:4px;font-size:13px;font-weight:700;padding:0 4px}
 .acts #tmSupport{grid-column:1/-1;margin:2px auto 0!important}
 .acts #tmHome,.acts #tmFollow,.acts #tmAd{grid-column:1/-1;justify-self:center}
-html.tm-adlift #rPicWrap{min-height:70px}html.tm-adlift #bAgain{min-height:40px}html.tm-adlift .acts .mbtn{min-height:34px}html.tm-adlift .acts{margin-top:4px;gap:4px}html.tm-adlift #vResult{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:calc(4px + env(safe-area-inset-bottom) + var(--inapp-bot,0px))}
+html.tm-adlift #rPicWrap{min-height:70px}html.tm-adlift #bAgain{min-height:40px}html.tm-adlift .acts{grid-template-columns:1fr 40px}html.tm-adlift .acts #bPost{width:40px;height:40px;min-height:40px}html.tm-adlift .acts .mbtn{min-height:34px}html.tm-adlift .acts{margin-top:4px;gap:4px}html.tm-adlift #vResult{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:calc(4px + env(safe-area-inset-bottom) + var(--inapp-bot,0px))}
 #affBox{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;flex:none;margin-top:6px}
 #bAff{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;max-width:100%;padding:0 12px;border-radius:4px;border:1px solid rgba(35,44,87,.45);color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;line-height:1.25;text-align:left}
 #bAff .pr{flex:none;font-size:13px;font-weight:700;border:1.5px solid var(--ink);border-radius:3px;padding:0 5px;line-height:1.45}
@@ -182,8 +184,7 @@ html.tm-adlift #rPicWrap{min-height:70px}html.tm-adlift #bAgain{min-height:40px}
     <div id="rStats"></div>
     <div id="affBox" hidden><a id="bAff" target="_blank" rel="sponsored noopener"><span class="pr">PR</span><span id="affTxt"></span></a><small id="affNote"></small></div>
     <div class="acts">
-      <button id="bAgain">もう一回</button>
-      <button class="mbtn" id="bBookR">図鑑</button><button class="mbtn" id="bPost">Xでポスト</button>
+      <button id="bAgain">もう一回</button><button class="mbtn" id="bPost" aria-label="Xでポスト"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z"/></svg></button><button class="mbtn" id="bBookR">図鑑</button>
     </div>
   </div>
 </main>
@@ -235,7 +236,7 @@ html.tm-adlift #rPicWrap{min-height:70px}html.tm-adlift #bAgain{min-height:40px}
 <script src="config.js?v=2"></script>
 <script src="sfx.js?v=2"></script>
 <script src="data.js?v=2"></script>
-<script src="game.js?v=2"></script>
+<script src="game.js?v=3"></script>
 <script src="support.js?v=5" data-ja="糸こんにゃく" data-en="some konjac noodles"></script>
 </body>
 </html>
