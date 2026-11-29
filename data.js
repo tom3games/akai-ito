@@ -3,7 +3,7 @@ window.AKAI = {
   T: {
     ja: {
       title: '運命の赤い糸をたどれ', sub: '小指の糸の先にいるのは、誰？',
-      start: 'たどる', how: '遊び方', book: '図鑑', lang: 'EN', back: 'もどる', again: 'もう一回', post: 'Xでポスト', save: '画像を保存', quit: 'やめる',
+      start: 'たどる', how: '遊び方', book: '図鑑', lang: 'EN', back: 'もどる', again: 'もう一回', post: 'Xでポスト', save: '画像を保存', quit: 'やめる', toTitle: 'タイトルへ',
       load: '糸をたぐり寄せ中',
       howTitle: '遊び方',
       rules: [
@@ -45,7 +45,7 @@ window.AKAI = {
     },
     en: {
       title: 'Follow the Red String', sub: 'Who is at the other end of your pinky?',
-      start: 'Follow', how: 'How to play', book: 'Collection', lang: '日本語', back: 'Back', again: 'Again', post: 'Post on X', save: 'Save image', quit: 'Quit',
+      start: 'Follow', how: 'How to play', book: 'Collection', lang: '日本語', back: 'Back', again: 'Again', post: 'Post on X', save: 'Save image', quit: 'Quit', toTitle: 'Title',
       load: 'Reeling in the string',
       howTitle: 'How to play',
       rules: [

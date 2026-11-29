@@ -966,7 +966,7 @@ function applyLang() {
   $('#lMore').textContent = T.more; $('#lPriv').textContent = T.privacy
   $('#howTitle').textContent = T.howTitle; document.querySelectorAll('.rules li').forEach((li, i) => { li.querySelector('b').textContent = T.rules[i][0]; li.querySelector('span').textContent = T.rules[i][1] })
   $('#howFoot').textContent = T.howFoot; $('#howCredit').textContent = T.credit; $('#bHowClose').textContent = T.back; $('#bBookClose').textContent = T.back; $('#bookTitle').textContent = T.bookTitle
-  $('#bAgain').textContent = T.again; $('#bBookR').textContent = T.book; $('#bPost').textContent = T.post; $('#bSave').textContent = T.save
+  $('#bAgain').textContent = T.again; $('#bBookR').textContent = T.book; $('#bPost').textContent = T.post; $('#bTitle').setAttribute('aria-label', T.toTitle || T.title || 'Title')
   $('#pTitle').textContent = T.paused; $('#bResume').textContent = T.resume; $('#bQuit').textContent = T.quit
   $('#loadTxt').textContent = T.load
   document.title = tt
@@ -1084,7 +1084,7 @@ on('#bMute', toggleMute); on('#bMute2', toggleMute)
 on('#bPause', () => { paused = true; $('#vPause').hidden = false; G.finger.down = false; G.gesture = null })
 on('#bResume', () => { paused = false; $('#vPause').hidden = true })
 on('#bQuit', () => { $('#vPause').hidden = true; toTitle() })
-on('#bPost', post); on('#bSave', saveImage)
+on('#bPost', post); on('#bTitle', () => toTitle())
 $('#bAff').addEventListener('click', () => { window.TM && TM.aff && TM.aff() })
 document.addEventListener('click', e => { if (e.target && e.target.closest && e.target.closest('#tmSupport')) window.TM && TM.support() })
 document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'play' && G && !G.reveal) { paused = true; $('#vPause').hidden = false; G.finger.down = false } })

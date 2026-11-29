@@ -103,11 +103,15 @@ button,canvas{touch-action:manipulation}
 #rStats{font-size:13px;white-space:nowrap;color:var(--ink2);margin-top:4px;flex:none;font-variant-numeric:tabular-nums}
 #rStats b{font-size:20px;color:var(--ink);margin-right:2px}
 #rNew{margin-left:8px;color:var(--red);font-weight:700;border:1.5px solid var(--red);border-radius:3px;padding:0 5px;font-size:12px;white-space:nowrap}
-#rLead{display:flex;align-items:center;flex-wrap:wrap}
-.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;margin-top:8px;flex:none}
+#rLead{display:flex;align-items:center;flex-wrap:wrap;flex:1;min-width:0}
+#bTitle{flex:none;width:40px;height:40px;margin:-4px -4px -4px 0;display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(35,44,87,.6);border-radius:4px;color:var(--ink)}
+#bTitle svg{width:22px;height:22px;fill:currentColor}
+.acts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;width:100%;margin-top:8px;flex:none}
 #bAgain{grid-column:1/-1;min-height:48px;background:var(--ink);color:var(--paper);border-radius:4px;font-size:17px;font-weight:700}
 .acts .mbtn{min-height:38px;border:1.5px solid rgba(35,44,87,.6);border-radius:4px;font-size:13px;font-weight:700;padding:0 4px}
 .acts #tmSupport{grid-column:1/-1;margin:2px auto 0!important}
+.acts #tmHome,.acts #tmFollow,.acts #tmAd{grid-column:1/-1;justify-self:center}
+html.tm-adlift #rPicWrap{min-height:70px}html.tm-adlift #bAgain{min-height:40px}html.tm-adlift .acts .mbtn{min-height:34px}html.tm-adlift .acts{margin-top:4px;gap:4px}html.tm-adlift #vResult{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:calc(4px + env(safe-area-inset-bottom) + var(--inapp-bot,0px))}
 #affBox{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;flex:none;margin-top:6px}
 #bAff{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;max-width:100%;padding:0 12px;border-radius:4px;border:1px solid rgba(35,44,87,.45);color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;line-height:1.25;text-align:left}
 #bAff .pr{flex:none;font-size:13px;font-weight:700;border:1.5px solid var(--ink);border-radius:3px;padding:0 5px;line-height:1.45}
@@ -171,16 +175,16 @@ button,canvas{touch-action:manipulation}
 
 <main id="vResult" class="view" hidden>
   <div id="slip">
-    <div id="rHead"><div id="rStamp">縁</div><div id="rLead"></div></div>
+    <div id="rHead"><div id="rStamp">縁</div><div id="rLead"></div><button id="bTitle" aria-label="タイトルへ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button></div>
     <div id="rPicWrap"><canvas id="rPic"></canvas></div>
     <div id="rName"></div>
     <div id="rLine"></div>
     <div id="rStats"></div>
+    <div id="affBox" hidden><a id="bAff" target="_blank" rel="sponsored noopener"><span class="pr">PR</span><span id="affTxt"></span></a><small id="affNote"></small></div>
     <div class="acts">
       <button id="bAgain">もう一回</button>
-      <button class="mbtn" id="bBookR">図鑑</button><button class="mbtn" id="bPost">Xでポスト</button><button class="mbtn" id="bSave">画像を保存</button>
+      <button class="mbtn" id="bBookR">図鑑</button><button class="mbtn" id="bPost">Xでポスト</button>
     </div>
-    <div id="affBox" hidden><a id="bAff" target="_blank" rel="sponsored noopener"><span class="pr">PR</span><span id="affTxt"></span></a><small id="affNote"></small></div>
   </div>
 </main>
 
@@ -230,8 +234,8 @@ button,canvas{touch-action:manipulation}
 <script src="tm.js?v=2" data-game="akai-ito"></script>
 <script src="config.js?v=2"></script>
 <script src="sfx.js?v=2"></script>
-<script src="data.js?v=1"></script>
-<script src="game.js?v=1"></script>
+<script src="data.js?v=2"></script>
+<script src="game.js?v=2"></script>
 <script src="support.js?v=5" data-ja="糸こんにゃく" data-en="some konjac noodles"></script>
 </body>
 </html>
