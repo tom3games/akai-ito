@@ -962,7 +962,7 @@ function applyLang() {
   document.documentElement.lang = lang
   const tt = T.title
   $('#tTitle').innerHTML = lang === 'ja' ? '運命の<span class="r">赤い糸</span>を<br>たどれ' : 'Follow the<br><span class="r">Red String</span>'
-  $('#tSub').textContent = T.sub; $('#bStart').textContent = T.start; $('#bHow').textContent = T.how; $('#bBook').textContent = T.book; $('#bLang').textContent = T.lang
+  $('#tSub').textContent = T.sub; $('#bStart').textContent = T.start; $('#bHow').setAttribute('aria-label', T.how); $('#bBook').textContent = T.book; $('#bLang').textContent = T.lang
   $('#lMore').textContent = T.more; $('#lPriv').textContent = T.privacy
   $('#howTitle').textContent = T.howTitle; document.querySelectorAll('.rules li').forEach((li, i) => { li.querySelector('b').textContent = T.rules[i][0]; li.querySelector('span').textContent = T.rules[i][1] })
   $('#howFoot').textContent = T.howFoot; $('#howCredit').textContent = T.credit; $('#bHowClose').textContent = T.back; $('#bBookClose').textContent = T.back; $('#bookTitle').textContent = T.bookTitle

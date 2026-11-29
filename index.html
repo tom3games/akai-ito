@@ -51,6 +51,9 @@ button,canvas{touch-action:manipulation}
 #tActs{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex:none}
 /* 一番押すボタンは紙の荷札（穴に赤い糸） */
 #bStart{position:relative;display:flex;align-items:center;gap:12px;min-height:58px;padding:0 30px 0 22px;background:var(--paper);border:2px solid var(--ink);border-radius:3px 14px 14px 3px;font-family:var(--brush);font-size:28px;color:var(--ink);box-shadow:3px 4px 0 var(--ink)}
+.stRow{display:flex;align-items:center;gap:12px}
+.qBtn{flex:none;width:52px;height:52px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);box-shadow:2px 3px 0 var(--ink);font-family:var(--brush);font-size:28px;color:var(--ink)}
+.qBtn:active{transform:translate(2px,3px);box-shadow:0 0 0 var(--ink)}
 #bStart::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:#e9dcc0;flex:none}
 #bStart::after{content:"";position:absolute;left:26px;top:50%;width:46px;height:3px;background:var(--red);transform:translate(-100%,-50%) rotate(-18deg);transform-origin:right center;border-radius:2px}
 #bStart:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--ink)}
@@ -158,8 +161,8 @@ html.tm-adlift #rPicWrap{min-height:70px}html.tm-adlift #bAgain{min-height:40px}
   <div id="tHead"><h1 id="tTitle"></h1><p id="tSub"></p></div>
   <div class="grow"></div>
   <div id="tActs">
-    <button id="bStart">たどる</button>
-    <div style="display:flex;gap:16px"><button class="tlink" id="bHow">遊び方</button><button class="tlink" id="bBook">図鑑</button></div>
+    <div class="stRow"><button id="bStart">たどる</button><button id="bHow" class="qBtn" aria-label="遊び方">?</button></div>
+    <div style="display:flex;gap:16px"><button class="tlink" id="bBook">図鑑</button></div>
   </div>
   <div id="tFoot"><a id="lMore" href="https://tom3games.github.io/" target="_blank" rel="noopener">ほかのバカゲー</a><a id="lPriv" href="privacy.html" target="_blank" rel="noopener">プライバシー</a></div>
 </main>
@@ -236,7 +239,7 @@ html.tm-adlift #rPicWrap{min-height:70px}html.tm-adlift #bAgain{min-height:40px}
 <script src="config.js?v=2"></script>
 <script src="sfx.js?v=2"></script>
 <script src="data.js?v=2"></script>
-<script src="game.js?v=3"></script>
+<script src="game.js?v=4"></script>
 <script src="support.js?v=5" data-ja="糸こんにゃく" data-en="some konjac noodles"></script>
 </body>
 </html>
