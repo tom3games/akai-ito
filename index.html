@@ -141,6 +141,8 @@ html.tm-adlift #rPicWrap{min-height:70px}html.tm-adlift #bAgain{min-height:40px}
 .cell i{font-style:normal;font-size:10px;line-height:1.25;color:var(--ink2);text-align:center}
 .cell.lock b{color:var(--mid)}
 #bookCount{font-size:13px;font-weight:700;color:var(--ink2);margin-top:2px;flex:none}
+/* X のアプリの中など背の低い画面: タイトルを小さくして、スタート画面の広告の場所を空ける */
+@media (max-height:600px){#tTitle br{display:none}#tHead{margin-top:0}#tTitle{font-size:clamp(28px,8.4vw,34px);line-height:1.05}#tSub{margin-top:4px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -239,7 +241,7 @@ html.tm-adlift #rPicWrap{min-height:70px}html.tm-adlift #bAgain{min-height:40px}
 <script src="config.js?v=2"></script>
 <script src="sfx.js?v=2"></script>
 <script src="data.js?v=2"></script>
-<script src="game.js?v=5"></script>
+<script src="game.js?v=6"></script>
 <script src="support.js?v=5" data-ja="糸こんにゃく" data-en="some konjac noodles"></script>
 </body>
 </html>
