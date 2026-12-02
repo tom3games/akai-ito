@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#232c57">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700&family=Nanum+Brush+Script&family=Yuji+Syuku&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
 :root{--paper:#efe5cf;--paper2:#e4d8bd;--ink:#232c57;--ink2:#46507a;--mid:#9097b3;--red:#d3202e;--redD:#8f1420;--brush:"Yuji Syuku","Hiragino Mincho ProN",serif;--sans:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
@@ -143,6 +143,18 @@ html.tm-adlift #rPicWrap{min-height:70px}html.tm-adlift #bAgain{min-height:40px}
 #bookCount{font-size:13px;font-weight:700;color:var(--ink2);margin-top:2px;flex:none}
 /* X のアプリの中など背の低い画面: タイトルを小さくして、スタート画面の広告の場所を空ける */
 @media (max-height:600px){#tTitle br{display:none}#tHead{margin-top:0}#tTitle{font-size:clamp(28px,8.4vw,34px);line-height:1.05}#tSub{margin-top:4px;font-size:13px}}
+/* 言語は押すと3つから選ぶ（2026-12-02 本人「3つから選べる形に」）。ボタンには地球と今の言語と ▾ */
+#bLang:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap;width:auto!important;min-width:44px;padding-left:8px!important;padding-right:8px!important}
+#bLang::after{content:'';display:inline-block;margin-left:5px;border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0;opacity:.8;vertical-align:middle}
+#langMenu{position:fixed;top:56px;right:8px;z-index:9999;display:flex;flex-direction:column;min-width:132px;background:rgba(16,16,18,.96);border:1px solid rgba(255,255,255,.25);border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#langMenu[hidden]{display:none!important}
+#langMenu button{height:44px;margin:0;padding:0 16px;text-align:left;font-weight:700;font-size:15px;line-height:1;color:#f4f4f2;background:none;border:0;border-radius:0;box-shadow:none;font-family:'Zen Kaku Gothic New','Gothic A1','Hiragino Sans','Apple SD Gothic Neo',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#langMenu button+button{border-top:1px solid rgba(255,255,255,.12)}
+#langMenu button[aria-checked="true"]{background:rgba(255,255,255,.14)}
+#langMenu button[aria-checked="true"]::before{content:'';display:inline-block;width:6px;height:6px;margin:0 10px 2px -6px;border-radius:50%;background:currentColor}
+/* 韓国語: 日本語のフォントにハングルが無いので、韓国語のフォントを先に（2026-12-02） */
+:root:lang(ko){--brush:"Nanum Brush Script","Yuji Syuku",serif;--sans:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+:lang(ko) body{word-break:keep-all}
 </style>
 <style>/* 2026-11-30 本人「スタート画面に他のバカゲーに誘導するボタンはいらない」 */#lMore{display:none!important}</style>
 </head>
@@ -160,7 +172,7 @@ html.tm-adlift #rPicWrap{min-height:70px}html.tm-adlift #bAgain{min-height:40px}
 </main>
 
 <main id="vTitle" class="view" hidden>
-  <div class="topBtns"><button class="sbtn" id="bLang">EN</button><button class="sbtn" id="bMute" aria-label="sound"></button></div>
+  <div class="topBtns"><button class="sbtn" id="bLang" aria-label="Language" aria-haspopup="true" aria-expanded="false">EN</button><button class="sbtn" id="bMute" aria-label="sound"></button></div>
   <div id="tHead"><h1 id="tTitle"></h1><p id="tSub"></p></div>
   <div class="grow"></div>
   <div id="tActs">
@@ -214,6 +226,7 @@ html.tm-adlift #rPicWrap{min-height:70px}html.tm-adlift #bAgain{min-height:40px}
   <button class="close" id="bBookClose">もどる</button>
 </div></div>
 
+<div id="langMenu" role="menu" hidden><button type="button" role="menuitemradio" data-l="ja">日本語</button><button type="button" role="menuitemradio" data-l="en">English</button><button type="button" role="menuitemradio" data-l="ko">한국어</button></div>
 <script>
 // ブラウザの拡大を止める（ピンチ・ダブルタップ・トラックパッドのピンチ・Ctrl+ホイール/キー）
 (function(){
@@ -241,8 +254,9 @@ html.tm-adlift #rPicWrap{min-height:70px}html.tm-adlift #bAgain{min-height:40px}
 <script src="tm.js?v=2" data-game="akai-ito"></script>
 <script src="config.js?v=2"></script>
 <script src="sfx.js?v=2"></script>
-<script src="data.js?v=2"></script>
-<script src="game.js?v=6"></script>
-<script src="support.js?v=5" data-ja="糸こんにゃく" data-en="some konjac noodles"></script>
+<script src="data.js?v=7"></script>
+<script src="ko.js?v=7"></script>
+<script src="game.js?v=7"></script>
+<script src="support.js?v=7" data-ja="糸こんにゃく" data-en="some konjac noodles" data-ko="실곤약"></script>
 </body>
 </html>

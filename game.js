@@ -8,7 +8,22 @@ const LS = {
   get(k, d) { try { const v = localStorage.getItem('akai_' + k); return v == null ? d : JSON.parse(v) } catch (e) { return d } },
   set(k, v) { try { localStorage.setItem('akai_' + k, JSON.stringify(v)) } catch (e) {} },
 }
-let lang = LS.get('lang', /^ja/.test(navigator.language || 'ja') ? 'ja' : 'en')
+// 言語: ?lang=ko などで固定して開ける。無ければ保存値、無ければ端末の言語（2026-12-02 韓国語版）
+const LANGS = ['ja', 'en', 'ko'], LANG_LABEL = { ja: 'JA', en: 'EN', ko: '한국' }
+let lang = (q => LANGS.includes(q) ? q : LANGS.includes(LS.get('lang', '')) ? LS.get('lang', '') : (n => /^ja/.test(n) ? 'ja' : /^ko/.test(n) ? 'ko' : 'en')(navigator.language || 'ja'))((new URLSearchParams(location.search).get('lang') || '').slice(0, 2))
+const S3 = (ja, en, ko) => lang === 'ja' ? ja : lang === 'ko' ? ko : en
+const SHOP_KO = { '肉': '육', '魚': '회', '茶': '차', '本': '책', '花': '꽃', '傘': '우', '酒': '술', '服': '옷', '薬': '약', '米': '쌀' }
+// 言語: ボタンで3つの一覧を開いて選ぶ。外を押すと閉じ、その1回は下に通さない（2026-12-02）
+const LANG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:2;flex:none;vertical-align:middle"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>'
+function langMenu(open) { const m = document.getElementById('langMenu'), b = document.getElementById('bLang'); m.hidden = !open; b.setAttribute('aria-expanded', String(open)); if (!open) return; const r = b.getBoundingClientRect(), mh = m.offsetHeight, mw = m.offsetWidth; let top = r.bottom + 6; if (top + mh > innerHeight - 4) top = Math.max(4, r.top - mh - 6); m.style.top = Math.round(top) + 'px'; if (r.right - mw < 4) { m.style.left = Math.round(Math.max(4, r.left)) + 'px'; m.style.right = 'auto' } else { m.style.right = Math.max(4, Math.round(innerWidth - r.right)) + 'px'; m.style.left = 'auto' } }
+function langButton() { document.getElementById('bLang').innerHTML = LANG_ICON + LANG_LABEL[lang]; document.querySelectorAll('#langMenu [data-l]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.l === lang))) }
+function bindLangMenu(pick) {
+  document.getElementById('bLang').addEventListener('click', e => { e.stopPropagation(); langMenu(document.getElementById('langMenu').hidden) })
+  document.querySelectorAll('#langMenu [data-l]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); langMenu(false); pick(b.dataset.l) }))
+  const shut = e => { const m = document.getElementById('langMenu'); if (m.hidden || e.target.closest('#langMenu,#bLang')) return; if (e.type === 'click') langMenu(false); e.preventDefault(); e.stopPropagation() }
+  for (const ev of ['pointerdown', 'mousedown', 'touchstart', 'click']) document.addEventListener(ev, shut, { capture: true, passive: false })
+}
+
 const U = () => D.T[lang]
 const coarse = matchMedia('(pointer:coarse)').matches
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v
@@ -571,10 +586,10 @@ function door(c, x, y, t, open) {
   if (open) { c.fillStyle = C.ink2; c.beginPath(); c.moveTo(-15, -72); c.lineTo(-4, -66); c.lineTo(-4, 6); c.lineTo(-15, 2); c.fill() }
   else { c.fillStyle = C.ink; c.beginPath(); c.arc(9, -34, 2, 0, TAU); c.fill() }
   c.fillStyle = C.paper; c.fillRect(-15, -94, 30, 14); c.strokeStyle = C.ink; c.lineWidth = 1.2; c.strokeRect(-15, -94, 30, 14)
-  c.fillStyle = C.ink; c.font = '700 8.5px ' + SANS; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(lang === 'ja' ? '無料相談' : 'FREE', 0, -87)
+  c.fillStyle = C.ink; c.font = '700 8.5px ' + SANS; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(S3('無料相談', 'FREE', '무료 상담'), 0, -87)
   c.restore()
 }
-const SANS = '"BIZ UDPGothic","Hiragino Sans",sans-serif', BRUSH = '"Yuji Syuku","Hiragino Mincho ProN",serif'
+const SANS = '"BIZ UDPGothic","Gothic A1","Hiragino Sans","Apple SD Gothic Neo",sans-serif', BRUSH = '"Yuji Syuku","Nanum Brush Script","Hiragino Mincho ProN",serif'
 
 // 糸を描く。style: true / ex / cat / sales / strand
 function threadPath(c, P, s0, s1, wob) {
@@ -667,7 +682,7 @@ function shop(c, s) {
   c.fillStyle = C.paper2; c.fillRect(x + (s.side ? 4 : 0), y - 74, 38, 76)
   for (let i = 0; i < 6; i++) { c.fillStyle = (i % 2) ^ s.stripe ? C.ink : C.paper; c.fillRect(x + i * 7, y - 92, 7, 14) }
   c.fillStyle = C.paper; c.fillRect(x + 9, y - 70, 24, 24); c.strokeStyle = C.ink; c.lineWidth = 1.4; c.strokeRect(x + 9, y - 70, 24, 24)
-  c.fillStyle = C.ink; c.font = '20px ' + BRUSH; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s.ch, x + 21, y - 57)
+  c.fillStyle = C.ink; c.font = '20px ' + BRUSH; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(lang === 'ko' ? (SHOP_KO[s.ch] || s.ch) : s.ch, x + 21, y - 57)
 }
 function gate(c, b) {
   const y = -b * BH
@@ -828,7 +843,7 @@ function drawEnding(c, id, x, y, s, t) {
     P({ kind: 'suit', hair: 5, h: 1.02, w: 1.05, face: 'grin' })
     c.fillStyle = C.paper; c.beginPath(); c.moveTo(0, -48); c.lineTo(-2, -36); c.lineTo(0, -32); c.lineTo(2, -36); c.fill()
     c.fillStyle = C.ink; rr(c, -26, -32, 14, 11, 1.5); c.fill()
-    c.fillStyle = C.paper; c.strokeStyle = C.ink; c.lineWidth = 1.2; c.save(); c.translate(18, -52); c.rotate(0.2); c.fillRect(-7, -10, 14, 19); c.strokeRect(-7, -10, 14, 19); c.fillStyle = C.ink; c.font = '9px ' + BRUSH; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(lang === 'ja' ? '契' : '$', 0, -1); c.restore()
+    c.fillStyle = C.paper; c.strokeStyle = C.ink; c.lineWidth = 1.2; c.save(); c.translate(18, -52); c.rotate(0.2); c.fillRect(-7, -10, 14, 19); c.strokeRect(-7, -10, 14, 19); c.fillStyle = C.ink; c.font = '9px ' + BRUSH; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(S3('契', '$', '약'), 0, -1); c.restore()
     pinky(-13, -24)
   } else if (id === 'mirror') {
     c.fillStyle = C.ink; ell(c, 0, -48, 30, 46); c.fill(); c.fillStyle = '#d9d6cc'; ell(c, 0, -48, 24, 40); c.fill()
@@ -840,7 +855,7 @@ function drawEnding(c, id, x, y, s, t) {
     c.fillStyle = C.ink; c.fillRect(-24, -100, 48, 100)
     c.fillStyle = '#e7e2d3'; c.fillRect(-19, -94, 38, 46)
     for (let r = 0; r < 3; r++) for (let i = 0; i < 4; i++) { c.fillStyle = (r + i) % 3 === 0 ? C.ink2 : (r + i) % 3 === 1 ? C.mid : '#b98a4e'; c.fillRect(-16 + i * 9, -90 + r * 15, 6, 11) }
-    c.fillStyle = C.paper; c.fillRect(-21, -45, 42, 10); c.fillStyle = C.ink; c.font = '700 6px ' + SANS; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(lang === 'ja' ? 'あったか〜い' : 'HOT', 0, -39.5)
+    c.fillStyle = C.paper; c.fillRect(-21, -45, 42, 10); c.fillStyle = C.ink; c.font = '700 6px ' + SANS; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(S3('あったか〜い', 'HOT', '따뜻'), 0, -39.5)
     c.fillStyle = '#5d6690'; c.fillRect(-14, -18, 28, 9)
     c.fillStyle = C.paper; c.fillRect(14, -26, 6, 6)
     c.strokeStyle = C.red; c.lineWidth = 2.6; c.lineCap = 'round'; c.beginPath(); c.moveTo(20, -23); c.quadraticCurveTo(40, -10, 30, 10); c.stroke()
@@ -960,9 +975,11 @@ function show(id) { for (const v of VIEWS) $('#' + v).hidden = v !== id }
 function applyLang() {
   const T = U()
   document.documentElement.lang = lang
+  if ($('#rStamp')) $('#rStamp').textContent = lang === 'ko' ? '연' : '縁'
   const tt = T.title
-  $('#tTitle').innerHTML = lang === 'ja' ? '運命の<span class="r">赤い糸</span>を<br>たどれ' : 'Follow the<br><span class="r">Red String</span>'
-  $('#tSub').textContent = T.sub; $('#bStart').textContent = T.start; $('#bHow').setAttribute('aria-label', T.how); $('#bBook').textContent = T.book; $('#bLang').textContent = T.lang
+  $('#tTitle').innerHTML = S3('運命の<span class="r">赤い糸</span>を<br>たどれ', 'Follow the<br><span class="r">Red String</span>', '운명의 <span class="r">붉은 실</span>을<br>따라가라')
+  if (lang === 'ko' && document.fonts && document.fonts.load) ['30px "Nanum Brush Script"', '700 14px "Gothic A1"'].forEach(f => document.fonts.load(f, '가').catch(() => {}))
+  $('#tSub').textContent = T.sub; $('#bStart').textContent = T.start; $('#bHow').setAttribute('aria-label', T.how); $('#bBook').textContent = T.book; langButton()
   $('#lMore').textContent = T.more; $('#lPriv').textContent = T.privacy
   $('#howTitle').textContent = T.howTitle; document.querySelectorAll('.rules li').forEach((li, i) => { li.querySelector('b').textContent = T.rules[i][0]; li.querySelector('span').textContent = T.rules[i][1] })
   $('#howFoot').textContent = T.howFoot; $('#howCredit').textContent = T.credit; $('#bHowClose').textContent = T.back; $('#bBookClose').textContent = T.back; $('#bookTitle').textContent = T.bookTitle
@@ -1079,7 +1096,7 @@ on('#bAgain', () => startGame())
 on('#bHow', () => { sfx('click', { vol: 0.4 }); $('#ovHow').hidden = false })
 on('#bHowClose', () => { $('#ovHow').hidden = true })
 on('#bBook', () => openBook()); on('#bBookR', () => openBook()); on('#bBookClose', () => { $('#ovBook').hidden = true })
-on('#bLang', () => { lang = lang === 'ja' ? 'en' : 'ja'; LS.set('lang', lang); applyLang() })
+bindLangMenu(l => { lang = l; LS.set('lang', lang); applyLang() })
 on('#bMute', toggleMute); on('#bMute2', toggleMute)
 on('#bPause', () => { paused = true; $('#vPause').hidden = false; G.finger.down = false; G.gesture = null })
 on('#bResume', () => { paused = false; $('#vPause').hidden = true })
